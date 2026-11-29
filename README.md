@@ -1,5 +1,5 @@
 # LIRA
-**LIRA: Live-Range Adjoint Differentiation for Exact Variational Quantum Gradients on Large-scale HPC Systems (Submitted ICS'27)**
+**LiRA: Live-Range Adjoint Differentiation for Scalable Simulation of Variational Quantum Algorithms (Submitted ICS'27)**
 
 ## Introduction
 LIRA is a live-range adjoint differentiation framework that computes exact gradients of variational quantum algorithm (VQA) circuits on many GPUs.
@@ -15,8 +15,8 @@ To reduce both the amplitude updates and the exchanges, LIRA builds four techniq
 
 ## Key Features
 - **Exact gradients.** The adjoint restriction drops only the amplitudes that no remaining derivative uses. At 28 qubits in double precision, every derivative differs from lightning.gpu and lightning.kokkos by at most 2.0 × 10⁻¹⁴.
-- **Two state vectors per gradient.** LIRA stores only the state vector and the adjoint state at any circuit depth. It runs 32 qubits per A100 GPU against 30 qubits of the lightning engines and computes exact gradients of 40 qubits on 256 GPUs.
-- **Fewer exchanges.** LIRA requires 25-187× fewer exchange rounds than lightning.gpu on 2 to 512 GPUs (512 GPUs from the exchange rules alone). On 128 GPUs with 30 qubits per GPU, LIRA is 34.5-173.5× faster than lightning.gpu.
+- **Two state vectors per gradient.** LIRA stores only the state vector and the adjoint state at any circuit depth. It runs 32 qubits per A100 GPU against 30 qubits of the lightning engines and computes exact gradients of 41 qubits on 512 GPUs.
+- **Fewer exchanges.** LIRA requires 25-187× fewer exchange rounds than lightning.gpu on 2 to 256 GPUs (counted from the exchange rules of each engine). On 128 GPUs with 30 qubits per GPU, LIRA is 34.5-173.5× faster than lightning.gpu.
 - **One execution plan per circuit.** Each MPI process compiles the execution plan of its GPU once without communication. At every optimization step, the host only rebuilds the matrices of the gates and windows from the new angles.
 - **GPU-aware MPI.** LIRA runs one MPI process per GPU. A two-way exchange overlaps with the operations around it when at least eight of them can run group by group. The transfers across nodes run during the transfers inside a node.
 - **Ablation variants.** LIRA runs the full scheme unless a named variant switches off one technique for the ablation study (`lira_code/lira/scheme.py`).
